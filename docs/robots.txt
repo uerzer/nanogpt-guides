@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://uerzer.github.io/nanogpt-guides/sitemap.xml
