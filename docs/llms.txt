@@ -1,0 +1,25 @@
+# NanoGPT Guides
+
+> NanoGPT guides: uncensored and cheap LLM APIs, SillyTavern/Janitor/Cline setup, crypto top-ups, pricing. Referral: 5% off eligible usage. Independent guides about NanoGPT (nano-gpt.com), a pay-per-token API aggregator. Affiliate disclosure: referral links give readers 5% off eligible NanoGPT usage and earn the author 10% of eligible usage charges and 5% of paid subscriptions, at no extra cost to the reader. Prices were checked 2026-12-26 and change — verify on nano-gpt.com.
+
+## Guides
+
+- [Cheapest Uncensored LLM API in 2026 (Pay Per Token, No Subscription)](https://uerzer.github.io/nanogpt-guides/01-cheapest-uncensored-llm-api.html): Most uncensored AI sites want $18–200/mo. NanoGPT sells uncensored models pay-per-token from a prepaid balance: Qwen4 35B Abliterated at $0.05/$0.16 per
+- [NanoGPT vs OpenRouter: Fees, Models and the 5% Referral Discount](https://uerzer.github.io/nanogpt-guides/02-nanogpt-vs-openrouter.html): Both give one OpenAI-compatible key for many models. Differences that matter: NanoGPT charges no percentage fee on card top-ups (OpenRouter standard card
+- [NanoGPT + SillyTavern Setup: Uncensored Roleplay Models on One Key](https://uerzer.github.io/nanogpt-guides/03-nanogpt-sillytavern-setup.html): SillyTavern needs an OpenAI-compatible endpoint and a model that doesn't refuse your story. NanoGPT provides both: base URL
+- [Best API for Janitor AI: NanoGPT Models, Prices and Setup](https://uerzer.github.io/nanogpt-guides/04-nanogpt-janitor-ai.html): Janitor AI lets you bring your own API. The question is which models refuse least per dollar. NanoGPT's uncensored catalog starts at $0.05 per 1M input
+- [Cheap Coding API for Cline/Roo/OpenCode: GLM and DeepSeek per Token](https://uerzer.github.io/nanogpt-guides/05-cheap-coding-api-cline.html): Coding agents burn input tokens. On NanoGPT, DeepSeek V4.1 Flash runs $0.1425/$0.57 per 1M tokens with 1.05M context — a full-repo agent session costs
+- [NanoGPT vs Venice AI: Pay-Per-Use Uncensored Alternative](https://uerzer.github.io/nanogpt-guides/06-nanogpt-vs-venice.html): Venice sells privacy plus uncensored models behind plans ($18–200/mo at last check). NanoGPT sells the same category pay-per-prompt: no plan required,
+- [Pay for AI Models With Crypto: No Email, $0.10 Minimum Top-Up](https://uerzer.github.io/nanogpt-guides/07-crypto-paid-ai-api.html): NanoGPT lets you create an API key and top up with crypto from $0.10 — no email, no personal details for the key. Card works too: first top-up from $1, no
+- [DeepSeek V4.1 Flash API Price and Setup (1M Context)](https://uerzer.github.io/nanogpt-guides/08-deepseek-v41-flash-api-price.html): DeepSeek V4.1 Flash 1214 on NanoGPT: $0.1425 input / $0.57 output per 1M tokens, 1.05M context, zero-data-retention route, included in Pro (vendor-listed
+- [AI Image and Video API Pricing: Per-Image and Per-Second Costs](https://uerzer.github.io/nanogpt-guides/09-ai-image-video-api-pricing.html): NanoGPT puts image, video and audio models on the same key as text. Vendor-listed examples (2026-12-26): FLUX 3.1 Image $0.03 at 1K, anime image models
+- [Is NanoGPT Pro ($12/mo) Worth It? 60M Tokens/Week, Honest Limits](https://uerzer.github.io/nanogpt-guides/10-nanogpt-pro-worth-it.html): Pro: $12/mo, 60M included input tokens/week on included open models, 100 included images/day, 5% off eligible paid text, web + API. Resets Monday 00:00
+- [How Much Does NanoGPT Cost? Cost per 1,000 Messages, Worked Out](https://uerzer.github.io/nanogpt-guides/14-nanogpt-cost-per-1000-messages.html): NanoGPT has no required subscription: you top up a prepaid balance (from $0.10 in crypto or $1 by card, per the vendor) and pay per token. On a typical
+- [Claude API Without a Subscription: Pay-as-You-Go Access via NanoGPT](https://uerzer.github.io/nanogpt-guides/15-claude-api-pay-as-you-go-no-subscription.html): You do not need a monthly subscription to call a flagship Claude model from code or a chat UI. On NanoGPT, Claude Opus 5.5 was listed at $4.00 input /
+- [How to Use the NanoGPT API in Python (OpenAI SDK, Two Lines Changed)](https://uerzer.github.io/nanogpt-guides/16-nanogpt-api-python-how-to.html): NanoGPT's text API is OpenAI-compatible: install the OpenAI Python SDK, set `base_url` to `https://api.nano-gpt.com/api/v1`, use your NanoGPT key, and
+
+## Optional
+
+- [Sitemap](https://uerzer.github.io/nanogpt-guides/sitemap.xml): all published guides
+- [RSS feed](https://uerzer.github.io/nanogpt-guides/feed.xml): new and updated guides
+- [NanoGPT referral](https://nano-gpt.com/r/TLETYCNX): 5% off eligible usage (affiliate link)
