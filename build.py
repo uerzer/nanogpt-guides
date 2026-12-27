@@ -209,6 +209,7 @@ def page(title, desc, body, slug="", schema=None):
     url = f"{SITE}/{slug + '.html' if slug else ''}"
     return ("<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">"
             "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
+            "<meta name=\"google-site-verification\" content=\"wJdQIY10TesEgdiRXyG77u6a6mQNwqGz-KgCz8QKVM0\" />"
             f"<title>{html.escape(title)}</title>"
             f"<meta name=\"description\" content=\"{html.escape(desc)}\">"
             f"<link rel=\"canonical\" href=\"{url}\">"
