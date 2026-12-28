@@ -1,0 +1,6 @@
+model,input_usd_per_1m_tokens,output_usd_per_1m_tokens,typical_input_tokens,typical_output_tokens,cost_per_message_usd,cost_per_1000_messages_usd,cost_30_messages_day_month_usd,prices_checked,source
+DeepSeek V4.1 Flash 1214,0.142,0.57,1500,600,0.000555,0.555,0.4995,2026-12-27,https://nano-gpt.com/pricing
+DeepSeek V4.1 Flash 1214 Uncensored,0.165,0.66,1500,600,0.0006435,0.6435,0.57915,2026-12-27,https://nano-gpt.com/pricing
+Gemini 4 Neon,3.00,15.00,1500,600,0.0135,13.50,12.15,2026-12-27,https://nano-gpt.com/pricing
+Claude Opus 5.5,4.00,20.00,1500,600,0.018,18.00,16.20,2026-12-27,https://nano-gpt.com/pricing
+GPT 6.3 Astra,8.00,40.00,1500,600,0.036,36.00,32.40,2026-12-27,https://nano-gpt.com/pricing

@@ -10,7 +10,7 @@ referral_link: "https://nano-gpt.com/r/TLETYCNX"
 
 > Disclosure: links marked referral give you 5% off eligible NanoGPT usage and earn the author 10% of eligible usage charges. Prices below are vendor-listed on nano-gpt.com/pricing, checked 2026-12-27; they change — check current pricing before topping up.
 
-NanoGPT has no required subscription: you top up a prepaid balance (from $0.10 in crypto or $1 by card, per the vendor) and pay per token. On a typical chat message — about 1,500 input tokens in, 600 output tokens back, the basis NanoGPT itself uses for its estimates — 1,000 messages cost roughly **$0.64 on DeepSeek V4.1 Flash 1214 Uncensored, $13.50 on Gemini 4 Neon, $18 on Claude Opus 5.5, or $36 on GPT 6.3 Astra**, before any referral discount. Model choice, not message count, is what moves your bill.
+**Short answer:** NanoGPT has no required subscription: you top up a prepaid balance (from $0.10 in crypto or $1 by card, per the vendor) and pay per token. On a typical chat message — about 1,500 input tokens in, 600 output tokens back, the basis NanoGPT itself uses for its estimates — 1,000 messages cost roughly **$0.64 on DeepSeek V4.1 Flash 1214 Uncensored, $13.50 on Gemini 4 Neon, $18 on Claude Opus 5.5, or $36 on GPT 6.3 Astra**, before any referral discount. Model choice, not message count, is what moves your bill.
 
 **[Get 5% off eligible NanoGPT usage →](https://nano-gpt.com/r/TLETYCNX)**
 

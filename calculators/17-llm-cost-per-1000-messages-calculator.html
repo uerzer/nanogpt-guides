@@ -1,0 +1,137 @@
+<!-- Calculator fragment for content/17-llm-cost-per-1000-messages-calculator.md
+     Injected by build.py at the calculator placeholder. Inline CSS/JS only: no backend, no CDN.
+     Static defaults below are the crawlable values at 1,500 in + 600 out tokens,
+     30 messages/day, referral discount off. Prices: vendor-listed
+     nano-gpt.com/pricing, checked 2026-12-27 (see guide 14). -->
+<section class="calc17" aria-label="LLM cost per 1,000 messages calculator">
+<style>
+.calc17{box-sizing:border-box;border:1px solid #ccc;border-radius:8px;padding:16px;margin:16px 0}
+.calc17 *{box-sizing:border-box}
+.calc17 h2{margin-top:0}
+.calc17 .grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:560px){.calc17 .grid{grid-template-columns:1fr 1fr}}
+.calc17 label{display:block;font-weight:600;margin-bottom:4px}
+.calc17 select,.calc17 input[type=number]{width:100%;max-width:100%;font-size:16px;padding:8px;border:1px solid #999;border-radius:6px;background:#fff;color:#111}
+.calc17 .check{display:flex;gap:8px;align-items:flex-start;font-weight:400}
+.calc17 .check input{margin-top:4px;width:20px;height:20px;flex:0 0 auto}
+.calc17 .hint{font-size:.9em;color:#444;margin:4px 0 0}
+.calc17 .outs{display:grid;grid-template-columns:1fr;gap:12px;margin:16px 0}
+@media(min-width:560px){.calc17 .outs{grid-template-columns:1fr 1fr 1fr}}
+.calc17 .out{background:#f2f2f2;border-radius:8px;padding:12px}
+.calc17 .out .k{display:block;font-size:.9em;color:#444}
+.calc17 .out .v{display:block;font-size:1.35em;font-weight:700;overflow-wrap:anywhere}
+.calc17 .cmp{margin:8px 0;padding-left:20px}
+.calc17 .cmp li{margin:6px 0}
+.calc17 .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:16px 0}
+.calc17 table{min-width:560px;margin:0}
+.calc17 .note{font-size:.92em;color:#333}
+</style>
+<h2>Calculator</h2>
+<div class="grid">
+<div>
+<label for="calc17-model">Model</label>
+<select id="calc17-model">
+<option value="0.142,0.57">DeepSeek V4.1 Flash 1214 — $0.142 / $0.57 per 1M</option>
+<option value="0.165,0.66" selected>DeepSeek V4.1 Flash 1214 Uncensored — $0.165 / $0.66 per 1M</option>
+<option value="3.00,15.00">Gemini 4 Neon — $3.00 / $15.00 per 1M</option>
+<option value="4.00,20.00">Claude Opus 5.5 — $4.00 / $20.00 per 1M</option>
+<option value="8.00,40.00">GPT 6.3 Astra — $8.00 / $40.00 per 1M</option>
+</select>
+<p class="hint">Input / output price, USD per 1M tokens, vendor-listed 2026-12-27.</p>
+</div>
+<div>
+<label for="calc17-in">Input tokens per message</label>
+<input type="number" id="calc17-in" value="1500" min="0" step="50" inputmode="numeric">
+</div>
+<div>
+<label for="calc17-out">Output tokens per message</label>
+<input type="number" id="calc17-out" value="600" min="0" step="50" inputmode="numeric">
+</div>
+<div>
+<label for="calc17-perday">Messages per day</label>
+<input type="number" id="calc17-perday" value="30" min="0" step="1" inputmode="numeric">
+</div>
+<div>
+<label class="check" for="calc17-ref"><input type="checkbox" id="calc17-ref"> <span>Apply 5% referral discount (eligible usage only — exclusions exist, so this defaults to off)</span></label>
+</div>
+</div>
+<div class="outs" aria-live="polite">
+<div class="out"><span class="k">Cost per message</span><span class="v" id="calc17-per-msg">$0.0006435</span></div>
+<div class="out"><span class="k">Cost per 1,000 messages</span><span class="v" id="calc17-per-1000">$0.64</span></div>
+<div class="out"><span class="k">Cost per month (30 days)</span><span class="v" id="calc17-per-month">$0.58</span></div>
+</div>
+<ul class="cmp">
+<li id="calc17-vs-pro">vs NanoGPT Pro ($12/month, optional): pay-as-you-go is $0.58/month, $11.42 less than $12. Caveat: Pro covers included open models only — closed models still bill from balance, so this is like-for-like only if your model is included.</li>
+<li id="calc17-vs-20">vs a generic $20/month subscription: pay-as-you-go is $0.58/month, $19.42 less than $20.</li>
+<li id="calc17-vs-or">OpenRouter fee-only equivalent: $0.61/month — the same spend plus OpenRouter's 5.5% standard card top-up fee (at last check, 2026-12-26). Assumption labelled: this holds token prices equal, but token prices differ per model in both directions, so it prices the fee alone, not the same model on OpenRouter.</li>
+</ul>
+<div class="scroll">
+<table id="calc17-table">
+<thead><tr><th>Model</th><th>Input / 1M</th><th>Output / 1M</th><th>Per message</th><th>Per 1,000 messages</th><th>Per month (30 days)</th></tr></thead>
+<tbody>
+<tr data-in="0.142" data-out="0.57"><td>DeepSeek V4.1 Flash 1214</td><td>$0.142</td><td>$0.57</td><td class="c-msg">$0.0005550</td><td class="c-1000">$0.56</td><td class="c-month">$0.50</td></tr>
+<tr data-in="0.165" data-out="0.66"><td>DeepSeek V4.1 Flash 1214 Uncensored</td><td>$0.165</td><td>$0.66</td><td class="c-msg">$0.0006435</td><td class="c-1000">$0.64</td><td class="c-month">$0.58</td></tr>
+<tr data-in="3.00" data-out="15.00"><td>Gemini 4 Neon</td><td>$3.00</td><td>$15.00</td><td class="c-msg">$0.0135</td><td class="c-1000">$13.50</td><td class="c-month">$12.15</td></tr>
+<tr data-in="4.00" data-out="20.00"><td>Claude Opus 5.5</td><td>$4.00</td><td>$20.00</td><td class="c-msg">$0.0180</td><td class="c-1000">$18.00</td><td class="c-month">$16.20</td></tr>
+<tr data-in="8.00" data-out="40.00"><td>GPT 6.3 Astra</td><td>$8.00</td><td>$40.00</td><td class="c-msg">$0.0360</td><td class="c-1000">$36.00</td><td class="c-month">$32.40</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note" id="calc17-table-note">Table at the defaults above: 1,500 input + 600 output tokens per message, 30 messages/day, referral discount off. Edit the inputs and every row updates.</p>
+<p class="note"><a href="llm-cost-per-1000-messages.csv" download>Download the dataset (CSV)</a> — licensed <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC BY 4.0</a>: reuse with attribution to NanoGPT Guides and a link back to this page.</p>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function money(v) { return "$" + v.toFixed(2); }
+  function perMsg(v) { return "$" + v.toFixed(v < 0.01 ? 7 : 4); }
+  function num(id, fallback) {
+    var v = parseFloat($(id).value);
+    return (isFinite(v) && v >= 0) ? v : fallback;
+  }
+  function cost(inPrice, outPrice, inTok, outTok, discount) {
+    return (inTok * inPrice + outTok * outPrice) / 1000000 * discount;
+  }
+  function vsLine(monthly, sub, label) {
+    var diff = sub - monthly;
+    return label + ": pay-as-you-go is " + money(monthly) + "/month, " +
+      money(Math.abs(diff)) + (diff >= 0 ? " less than " : " more than ") + money(sub) + ".";
+  }
+  function update() {
+    var parts = $("calc17-model").value.split(",");
+    var inTok = num("calc17-in", 1500), outTok = num("calc17-out", 600);
+    var perDay = num("calc17-perday", 30);
+    var discount = $("calc17-ref").checked ? 0.95 : 1;
+    var msg = cost(parseFloat(parts[0]), parseFloat(parts[1]), inTok, outTok, discount);
+    var monthly = msg * perDay * 30;
+    $("calc17-per-msg").textContent = perMsg(msg);
+    $("calc17-per-1000").textContent = money(msg * 1000);
+    $("calc17-per-month").textContent = money(monthly);
+    $("calc17-vs-pro").textContent =
+      vsLine(monthly, 12, "vs NanoGPT Pro ($12/month, optional)") +
+      " Caveat: Pro covers included open models only — closed models still bill from balance, so this is like-for-like only if your model is included.";
+    $("calc17-vs-20").textContent = vsLine(monthly, 20, "vs a generic $20/month subscription");
+    $("calc17-vs-or").textContent =
+      "OpenRouter fee-only equivalent: " + money(monthly * 1.055) + "/month — the same spend plus " +
+      "OpenRouter's 5.5% standard card top-up fee (at last check, 2026-12-26). Assumption labelled: " +
+      "this holds token prices equal, but token prices differ per model in both directions, so it " +
+      "prices the fee alone, not the same model on OpenRouter.";
+    var rows = document.querySelectorAll("#calc17-table tbody tr");
+    for (var i = 0; i < rows.length; i++) {
+      var m = cost(parseFloat(rows[i].getAttribute("data-in")),
+                   parseFloat(rows[i].getAttribute("data-out")), inTok, outTok, discount);
+      rows[i].querySelector(".c-msg").textContent = perMsg(m);
+      rows[i].querySelector(".c-1000").textContent = money(m * 1000);
+      rows[i].querySelector(".c-month").textContent = money(m * perDay * 30);
+    }
+    $("calc17-table-note").textContent =
+      "Table at your inputs: " + inTok + " input + " + outTok + " output tokens per message, " +
+      perDay + " messages/day, referral discount " + (discount < 1 ? "on (eligible usage only)" : "off") + ".";
+  }
+  ["calc17-model", "calc17-in", "calc17-out", "calc17-perday", "calc17-ref"].forEach(function (id) {
+    $(id).addEventListener("input", update);
+    $(id).addEventListener("change", update);
+  });
+  update();
+})();
+</script>
+</section>

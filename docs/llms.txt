@@ -14,12 +14,14 @@
 - [DeepSeek V4.1 Flash API Price and Setup (1M Context)](https://uerzer.github.io/nanogpt-guides/08-deepseek-v41-flash-api-price.html): DeepSeek V4.1 Flash 1214 on NanoGPT: $0.1425 input / $0.57 output per 1M tokens, 1.05M context, zero-data-retention route, included in Pro (vendor-listed
 - [AI Image and Video API Pricing: Per-Image and Per-Second Costs](https://uerzer.github.io/nanogpt-guides/09-ai-image-video-api-pricing.html): NanoGPT puts image, video and audio models on the same key as text. Vendor-listed examples (2026-12-26): FLUX 3.1 Image $0.03 at 1K, anime image models
 - [Is NanoGPT Pro ($12/mo) Worth It? 60M Tokens/Week, Honest Limits](https://uerzer.github.io/nanogpt-guides/10-nanogpt-pro-worth-it.html): Pro: $12/mo, 60M included input tokens/week on included open models, 100 included images/day, 5% off eligible paid text, web + API. Resets Monday 00:00
-- [How Much Does NanoGPT Cost? Cost per 1,000 Messages, Worked Out](https://uerzer.github.io/nanogpt-guides/14-nanogpt-cost-per-1000-messages.html): NanoGPT has no required subscription: you top up a prepaid balance (from $0.10 in crypto or $1 by card, per the vendor) and pay per token. On a typical
+- [How Much Does NanoGPT Cost? Cost per 1,000 Messages, Worked Out](https://uerzer.github.io/nanogpt-guides/14-nanogpt-cost-per-1000-messages.html): Short answer: NanoGPT has no required subscription: you top up a prepaid balance (from $0.10 in crypto or $1 by card, per the vendor) and pay per token.
 - [Claude API Without a Subscription: Pay-as-You-Go Access via NanoGPT](https://uerzer.github.io/nanogpt-guides/15-claude-api-pay-as-you-go-no-subscription.html): You do not need a monthly subscription to call a flagship Claude model from code or a chat UI. On NanoGPT, Claude Opus 5.5 was listed at $4.00 input /
 - [How to Use the NanoGPT API in Python (OpenAI SDK, Two Lines Changed)](https://uerzer.github.io/nanogpt-guides/16-nanogpt-api-python-how-to.html): NanoGPT's text API is OpenAI-compatible: install the OpenAI Python SDK, set `base_url` to `https://api.nano-gpt.com/api/v1`, use your NanoGPT key, and
+- [LLM Cost per 1,000 Messages Calculator — NanoGPT Prices Worked Out](https://uerzer.github.io/nanogpt-guides/17-llm-cost-per-1000-messages-calculator.html): Free calculator: cost per message, per 1,000 messages and per month for five NanoGPT-listed models, with a downloadable CC BY 4.0 CSV dataset. Prices checked 2026-12-27.
 
 ## Optional
 
+- [Dataset: llm-cost-per-1000-messages.csv](https://uerzer.github.io/nanogpt-guides/llm-cost-per-1000-messages.csv): CSV dataset, CC BY 4.0
 - [Sitemap](https://uerzer.github.io/nanogpt-guides/sitemap.xml): all published guides
 - [RSS feed](https://uerzer.github.io/nanogpt-guides/feed.xml): new and updated guides
 - [NanoGPT referral](https://nano-gpt.com/r/TLETYCNX): 5% off eligible usage (affiliate link)

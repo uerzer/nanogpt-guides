@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://uerzer.github.io/nanogpt-guides/</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://uerzer.github.io/nanogpt-guides/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://uerzer.github.io/nanogpt-guides/01-cheapest-uncensored-llm-api.html</loc><lastmod>2026-12-26</lastmod></url>
 <url><loc>https://uerzer.github.io/nanogpt-guides/02-nanogpt-vs-openrouter.html</loc><lastmod>2026-12-26</lastmod></url>
 <url><loc>https://uerzer.github.io/nanogpt-guides/03-nanogpt-sillytavern-setup.html</loc><lastmod>2026-12-26</lastmod></url>
@@ -11,7 +11,8 @@
 <url><loc>https://uerzer.github.io/nanogpt-guides/08-deepseek-v41-flash-api-price.html</loc><lastmod>2026-12-26</lastmod></url>
 <url><loc>https://uerzer.github.io/nanogpt-guides/09-ai-image-video-api-pricing.html</loc><lastmod>2026-12-26</lastmod></url>
 <url><loc>https://uerzer.github.io/nanogpt-guides/10-nanogpt-pro-worth-it.html</loc><lastmod>2026-12-26</lastmod></url>
-<url><loc>https://uerzer.github.io/nanogpt-guides/14-nanogpt-cost-per-1000-messages.html</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://uerzer.github.io/nanogpt-guides/14-nanogpt-cost-per-1000-messages.html</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://uerzer.github.io/nanogpt-guides/15-claude-api-pay-as-you-go-no-subscription.html</loc><lastmod>2026-12-27</lastmod></url>
 <url><loc>https://uerzer.github.io/nanogpt-guides/16-nanogpt-api-python-how-to.html</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://uerzer.github.io/nanogpt-guides/17-llm-cost-per-1000-messages-calculator.html</loc><lastmod>2026-12-28</lastmod></url>
 </urlset>

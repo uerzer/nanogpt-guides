@@ -12,6 +12,12 @@ Draft guard: frontmatter `status: draft-unpublished` (or unpublished/draft/
 hidden) is NEVER built, listed, or sitemapped, and any stale HTML for it is
 removed from docs/. `status: draft-ready` is the published state of the
 live guides 01-10 and 14-16. Drafts 11-13 stay unpublished until status changes.
+
+Calculator pages (frontmatter `type: calculator`): the fragment at
+calculators/<slug>.html is injected verbatim at the {{CALCULATOR}} placeholder
+(trusted local HTML/CSS/JS; markdown elsewhere stays escaped), the page gets
+SoftwareApplication JSON-LD plus Dataset JSON-LD when frontmatter names a
+`dataset:` CSV, and data/*.csv is copied to docs/ under the same filename.
 """
 import html, json, re
 from email.utils import format_datetime
@@ -20,6 +26,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 CONTENT, OUT = ROOT / "content", ROOT / "docs"
+CALCULATORS, DATA = ROOT / "calculators", ROOT / "data"
 REF = "https://nano-gpt.com/r/TLETYCNX"
 SITE = "https://uerzer.github.io/nanogpt-guides"
 SITE_NAME = "NanoGPT Guides"
@@ -45,7 +52,7 @@ def inline(s):
     s = html.escape(s)
     s = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)",
                r'<a href="\2" rel="sponsored noopener">\1</a>', s)
-    s = re.sub(r"\[([^\]]+)\]\(([A-Za-z0-9._/-]+\.html)\)",
+    s = re.sub(r"\[([^\]]+)\]\(([A-Za-z0-9._/-]+\.(?:html|csv))\)",
                r'<a href="\2">\1</a>', s)
     s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
     s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
@@ -199,6 +206,27 @@ def howto_schema(title, desc, body):
                       "text": plain(text) or plain(name).rstrip(".")}
                      for i, (name, text) in enumerate(steps)]}
 
+def calculator_schema(title, desc, url, meta, lastmod):
+    """SoftwareApplication + Dataset JSON-LD for `type: calculator` pages."""
+    graph = [{"@type": "SoftwareApplication", "name": title,
+              "description": desc or title, "url": url,
+              "applicationCategory": "FinanceApplication",
+              "operatingSystem": "Web browser", "inLanguage": "en",
+              "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]
+    dataset = meta.get("dataset", "").strip()
+    if dataset:
+        graph.append({
+            "@type": "Dataset", "name": title, "description": desc or title,
+            "url": url, "inLanguage": "en", "dateModified": lastmod,
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {"@type": "Organization", "name": SITE_NAME,
+                        "url": f"{SITE}/"},
+            "distribution": {"@type": "DataDownload",
+                             "encodingFormat": "text/csv",
+                             "contentUrl": f"{SITE}/{dataset}"}})
+    return graph
+
+
 def json_ld(graph):
     payload = json.dumps({"@context": "https://schema.org", "@graph": graph},
                          ensure_ascii=False).replace("</", "<\\/")
@@ -231,6 +259,9 @@ def page(title, desc, body, slug="", schema=None):
 
 def main():
     OUT.mkdir(exist_ok=True)
+    datasets = sorted(DATA.glob("*.csv")) if DATA.exists() else []
+    for csv_path in datasets:  # dataset source -> docs/, same filename
+        (OUT / csv_path.name).write_bytes(csv_path.read_bytes())
     parsed, skipped = [], []
     for path in sorted(CONTENT.glob("*.md")):
         meta, body = parse(path)
@@ -251,9 +282,9 @@ def main():
                     break
         lastmod = datetime.fromtimestamp(
             path.stat().st_mtime, timezone.utc).strftime("%Y-%m-%d")
-        parsed.append((slug, title, desc, body, lastmod))
-    guides = [(s, t) for s, t, d, b, lm in parsed]
-    for i, (slug, title, desc, body, lastmod) in enumerate(parsed):
+        parsed.append((slug, title, desc, body, lastmod, meta))
+    guides = [(s, t) for s, t, d, b, lm, m in parsed]
+    for i, (slug, title, desc, body, lastmod, meta) in enumerate(parsed):
         url = f"{SITE}/{slug}.html"
         rel = [parsed[(i + k) % len(parsed)] for k in (1, 2, 3)]
         related = "<h2>Related guides</h2><ul>" + "".join(
@@ -261,6 +292,15 @@ def main():
         crumb = (f'<nav aria-label="breadcrumb"><a href="index.html">{SITE_NAME}</a>'
                  f' &rsaquo; {html.escape(title)}</nav>')
         html_body = crumb + md_to_html(body) + related + '\n<p><a href="index.html">← All guides</a></p>'
+        if meta.get("type", "").strip().lower() == "calculator":
+            fragment_path = CALCULATORS / f"{slug}.html"
+            if not fragment_path.exists():
+                raise SystemExit(f"calculator page {slug}: missing fragment {fragment_path}")
+            fragment = fragment_path.read_text(encoding="utf-8")
+            if "{{CALCULATOR}}" not in html_body:
+                raise SystemExit(f"calculator page {slug}: no {{{{CALCULATOR}}}} placeholder")
+            html_body = html_body.replace("<p>{{CALCULATOR}}</p>", fragment)
+            html_body = html_body.replace("{{CALCULATOR}}", fragment)
         graph = [
             {"@type": "Article", "headline": title, "description": desc or title,
              "url": url, "mainEntityOfPage": url, "inLanguage": "en",
@@ -273,6 +313,8 @@ def main():
         for extra in (faq_schema(body), howto_schema(title, desc or title, body)):
             if extra:
                 graph.append(extra)
+        if meta.get("type", "").strip().lower() == "calculator":
+            graph.extend(calculator_schema(title, desc, url, meta, lastmod))
         (OUT / f"{slug}.html").write_text(
             page(title, desc or title, html_body, slug, graph), encoding="utf-8")
     nav = "".join(f'<li><a href="{s}.html">{html.escape(t)}</a></li>' for s, t in guides)
@@ -293,9 +335,9 @@ def main():
     (OUT / "index.html").write_text(page(
         INDEX_TITLE, INDEX_DESC, index_body, schema=index_schema), encoding="utf-8")
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
-    newest = max(lm for s, t, d, b, lm in parsed)
+    newest = max(lm for s, t, d, b, lm, m in parsed)
     urls = [(f"{SITE}/", newest)] + [(f"{SITE}/{s}.html", lm)
-                                      for s, t, d, b, lm in parsed]
+                                      for s, t, d, b, lm, m in parsed]
     (OUT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -312,9 +354,11 @@ def main():
             "usage charges and 5% of paid subscriptions, at no extra cost to the reader. "
             "Prices were checked 2026-12-26 and change — verify on nano-gpt.com.", "",
             "## Guides", ""]
-    llms += [f"- [{t}]({SITE}/{s}.html): {d}" for s, t, d, b, lm in parsed]
-    llms += ["", "## Optional", "",
-             f"- [Sitemap]({SITE}/sitemap.xml): all published guides",
+    llms += [f"- [{t}]({SITE}/{s}.html): {d}" for s, t, d, b, lm, m in parsed]
+    llms += ["", "## Optional", ""]
+    llms += [f"- [Dataset: {c.name}]({SITE}/{c.name}): CSV dataset, CC BY 4.0"
+             for c in datasets]
+    llms += [f"- [Sitemap]({SITE}/sitemap.xml): all published guides",
              f"- [RSS feed]({SITE}/feed.xml): new and updated guides",
              f"- [NanoGPT referral]({REF}): 5% off eligible usage (affiliate link)", ""]
     (OUT / "llms.txt").write_text("\n".join(llms), encoding="utf-8")
@@ -324,7 +368,7 @@ def main():
         "<pubDate>" + format_datetime(
             datetime.strptime(lm, "%Y-%m-%d").replace(tzinfo=timezone.utc)) + "</pubDate>"
         "<description>" + html.escape(d or t) + "</description></item>\n"
-        for s, t, d, b, lm in parsed)
+        for s, t, d, b, lm, m in parsed)
     (OUT / "feed.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<rss version="2.0"><channel>'
